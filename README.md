@@ -12,6 +12,7 @@ Gra będzie działała w trzech trybach:
 - GRA, właściwa gra w snake,
 - GALERIA, galeria z osiągnięciami odblokowanymi podczas gry,
 - MENU, tryb pozwalający na wybór pozostałych trybów.
+# Schemat plików
 ![Struktura plików](SNAKE_diagram.png)
 # Środowisko programistyczne:
 - Arduino IDE
