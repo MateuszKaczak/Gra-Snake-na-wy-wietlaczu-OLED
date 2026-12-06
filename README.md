@@ -7,6 +7,19 @@ Projekt na zaliczenie. Gra Snake na mikrokontrolerze ESP32-S3 na wyświetlaczu O
 - Przewody
 - Przycisk
 - Joystick
+# Funkcjonalność
+Gra będzie działała w trzech trybach:
+- GRA, właściwa gra w snake,
+- GALERIA, galeria z osiągnięciami odblokowanymi podczas gry,
+- MENU, tryb pozwalający na wybór pozostałych trybów.
+# Struktura plików
 
-  
-
+# Środowisko programistyczne:
+- Arduino IDE
+# Język programowania:
+- C++
+# Wykorzystane biblioteki:
+- Wire
+- Adafruit_GFX
+- SPI
+- Adafruit_SH110X
