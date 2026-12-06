@@ -13,7 +13,7 @@ Gra będzie działała w trzech trybach:
 - GALERIA, galeria z osiągnięciami odblokowanymi podczas gry,
 - MENU, tryb pozwalający na wybór pozostałych trybów.
 # Schemat plików
-![Struktura plików](SNAKE_diagram.png)
+![Struktura plików](doc/SNAKE_diagram.png)
 # Środowisko programistyczne:
 - Arduino IDE
 # Język programowania:
