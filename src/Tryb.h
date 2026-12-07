@@ -4,9 +4,11 @@
 enum Tryb {
     MENU,
     GRA,
-    GALERIA
+    GALERIA,
+    ZERO
 };
 
 extern Tryb aktualnyTryb;
+extern Tryb poprzedniTryb;
 
 #endif
