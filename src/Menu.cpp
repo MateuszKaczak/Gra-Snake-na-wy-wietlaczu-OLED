@@ -9,13 +9,18 @@
 #include "Tryb.h"
 
 extern Adafruit_SH1106G display;
-
 int kursor = 0;
 
+
 void menu(){
+  if(poprzedniTryb != aktualnyTryb){
+    poprzedniTryb = aktualnyTryb;
+    kursor = 0;
+  }
   if(digitalRead(BUTTON) == 1){
     delay(200);
     display.clearDisplay();
+    display.display();
     if(kursor == 0){
       aktualnyTryb = GRA;
     }
