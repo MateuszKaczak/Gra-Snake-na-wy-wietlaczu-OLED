@@ -81,11 +81,15 @@ void f_LISTA(){
   if(digitalRead(BUTTON) != 0){
     akt_tryb = WYBR;
   }
-
 }
 
 
 void galeria(){
+  if(poprzedniTryb != aktualnyTryb){
+    poprzedniTryb = aktualnyTryb;
+    aktualneOsiagniecie = 0;
+    poprzednieOsiagniecie = -1;
+  }
   switch (akt_tryb){
     case WYBR:
       f_WYBR();
