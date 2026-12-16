@@ -1,0 +1,56 @@
+
+name: Snake Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build and publish release
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Arduino CLI
+        uses: arduino/setup-arduino-cli@v2
+
+      - name: Install ESP32 core
+        run: |
+          arduino-cli config add board_manager.additional_urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli core update-index
+          arduino-cli core install esp32:esp32
+
+      - name: Install Arduino libraries
+        run: |
+          arduino-cli lib install "Adafruit BusIO@1.17.4"
+          arduino-cli lib install "Adafruit GFX Library@2.0.0"
+          arduino-cli lib install "Adafruit SH110X@2.1.15"
+          arduino-cli lib install "Vector@1.4.0"
+
+      - name: Prepare Arduino sketch
+        run: |
+          mkdir -p /tmp/Moj_Projekt
+          cp *.ino *.h *.cpp /tmp/Moj_Projekt/
+
+      - name: Compile ESP32-S3
+        run: arduino-cli compile --fqbn esp32:esp32:esp32s3 /tmp/Moj_Projekt
+
+      - name: Create ZIP package
+        run: |
+          mkdir -p release
+          zip -r release/Snake-${GITHUB_REF_NAME}.zip \
+            *.ino *.cpp *.h tests CMakeLists.txt \
+            -x "build/*"
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release/Snake-${{ github.ref_name }}.zip
+          generate_release_notes: true
